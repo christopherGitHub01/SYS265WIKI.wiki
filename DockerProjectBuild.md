@@ -49,14 +49,14 @@ RUN rm /etc/nginx/conf.d/*
 COPY proxy.conf /etc/nginx/conf.d/*
 
 This dockerfile will use your version of nginx to execute the following things, being that it will remove any prior configuration of conf.d, before copying proxy.conf's current state into conf.d. Speaking of proxy.conf, the configuration of that file is below:
-{
+
 server{
   listen 80;
     location /{
     proxy_pass http://app;
    }
 }
-}
+
 
 This will tell the proxy directory to listen to port 80, and directing trafic to the 'website' your prior directory creates. With this finished, the last part is needed. In the 'home' directory where the two branches stem from needs a docker compose file. Named 'docker-compose.yml' fill with the following content:
 
@@ -71,6 +71,13 @@ services:
          ports:
           - "80:80"
 
+With the following code finished, you can 'build' the new docker compose to assemble the program. If the following is done correctly, the user should be able to navigate to the webpage, see the text from index.html, and then see the proxy results in your command window. 
+
+(From here, everything kinda fell apart and writing notes on stuff that doesn't exist would be a lie. Below I screenshotted a bug I've encountered and been unable to solve, stopping me dead in my tracks. The purpose of these notes is an attempt to show an attempt, and get at least a singular point on this regard.)
+
+Bug: https://drive.google.com/file/d/1Ai_Ve2UtPvrSiNfELnRj8_vBB97JiAFx/view?usp=sharing 
+
+ 
 
 
 Resources Used:

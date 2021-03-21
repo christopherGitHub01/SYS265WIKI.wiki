@@ -49,12 +49,13 @@ RUN rm /etc/nginx/conf.d/*
 COPY proxy.conf /etc/nginx/conf.d/*
 
 This dockerfile will use your version of nginx to execute the following things, being that it will remove any prior configuration of conf.d, before copying proxy.conf's current state into conf.d. Speaking of proxy.conf, the configuration of that file is below:
-
+{
 server{
   listen 80;
     location /{
     proxy_pass http://app;
    }
+}
 }
 
 This will tell the proxy directory to listen to port 80, and directing trafic to the 'website' your prior directory creates. With this finished, the last part is needed. In the 'home' directory where the two branches stem from needs a docker compose file. Named 'docker-compose.yml' fill with the following content:

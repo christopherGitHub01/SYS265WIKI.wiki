@@ -25,14 +25,22 @@ From the first directory(named app) we will create a dockerfile and a html file.
 This will tell docker to use a specific program (nginx) and tell it to copy index.html to the html directory of nginx, which was created with the prior 'build' of nginx used in your first directory. After that, index.html should be filled out, a general skeleton will look like this for HTML, but don't be afraid to look up more content.
 
 > <!DOCTYPE>
+>
 > <html>
+>
 > <head>
+>
 > <title>(text)</title>
+>
 > </head>
+>
 > <body>
+>
 >   <p>(text) </p>
-</body>
-</html>
+>
+></body>
+>
+></html>
 
 Once the file is completed, give it a look over for grammar before saving. You can always return to edit it, but for the sake of the test having it be 100% ready helps. To test what you've written so far, 'docker build' the content of that directory and then test with the following command inside the directory:
 

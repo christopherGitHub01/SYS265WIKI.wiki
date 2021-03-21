@@ -24,23 +24,15 @@ From the first directory(named app) we will create a dockerfile and a html file.
 
 This will tell docker to use a specific program (nginx) and tell it to copy index.html to the html directory of nginx, which was created with the prior 'build' of nginx used in your first directory. After that, index.html should be filled out, a general skeleton will look like this for HTML, but don't be afraid to look up more content.
 
-> <!DOCTYPE>
->
-> <html>
->
-> <head>
->
-> <title>(text)</title>
->
-> </head>
->
-> <body>
->
->   <p>(text) </p>
->
-></body>
->
-></html>
+<!DOCTYPE>
+<html>
+<head>
+<title>(text)</title>
+</head>
+<body>
+    <p>(text) </p>
+</body>
+</html>
 
 Once the file is completed, give it a look over for grammar before saving. You can always return to edit it, but for the sake of the test having it be 100% ready helps. To test what you've written so far, 'docker build' the content of that directory and then test with the following command inside the directory:
 
@@ -52,34 +44,31 @@ After This, leave the current directory branch and visit the other, in the case 
 
 Dockerfile:
 
->FROM nginx:alpine
->RUN rm /etc/nginx/conf.d/*
->COPY proxy.conf /etc/nginx/conf.d/*
+FROM nginx:alpine
+RUN rm /etc/nginx/conf.d/*
+COPY proxy.conf /etc/nginx/conf.d/*
 
 This dockerfile will use your version of nginx to execute the following things, being that it will remove any prior configuration of conf.d, before copying proxy.conf's current state into conf.d. Speaking of proxy.conf, the configuration of that file is below:
 
->server{
->
->   listen 80;
->
->   location /{
->      proxy_pass http://app;
->   }
->}
+server{
+  listen 80;
+    location /{
+    proxy_pass http://app;
+   }
+}
 
 This will tell the proxy directory to listen to port 80, and directing trafic to the 'website' your prior directory creates. With this finished, the last part is needed. In the 'home' directory where the two branches stem from needs a docker compose file. Named 'docker-compose.yml' fill with the following content:
 
->---
->version: '2'
->
->services: 
->    app:
->         build: app
->
->    proxy:
->         build: proxy
->         ports:
->          - "80:80"
+---
+version: '2'
+services: 
+    app:
+         build: app
+
+    proxy:
+         build: proxy
+         ports:
+          - "80:80"
 
 
 

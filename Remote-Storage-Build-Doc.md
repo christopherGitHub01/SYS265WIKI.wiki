@@ -48,13 +48,69 @@ To actually be able to communicate with other devices, ensure that CentOS is pro
 
 Step 2 - Docker
 
-To download docker
+To download docker, first update CentOS7 to the latest version via:
+
+>sudo yum update
+
+Afterwards,   
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Step 3 - Wordpress
 
-X
+Once you have docker up, create a new Director to work in via command:
+
+>mkdir (name)
+
+once your inside, open up a text editor and create a file named 'docker-compose.yml'. For the sake of the example, I will be posting what we used but feel free to make modifications once you feel confident.
+
+
+version: "3.9"
+    
+services:
+  db:
+    image: mysql:5.7
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: somewordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+    
+  wordpress:
+    depends_on:
+      - db
+    image: wordpress:latest
+    ports:
+      - "8000:80"
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+volumes:
+  db_data: {}
+
+
+Ensure that you include the spaces properly so that Docker can properly parse it. Once you save it, run in the directory that has the new file stored
+
+>docker-compose up -d
+
+This will start wordpress, but there is one last thing to do. The Docker Compose will open the port to access wordpress, but your firewall hasn't. In order for your workstation to access your wordpress, ensure that the firewall on CentOS7 allows communication through the proper port (8080 in this case). To allow this port, punch in
+
+>firewall-cmd --permanent --add-port=8080/tcp
+
+This will add the port to the firewall on bootup, but if you want it now you'll either need to restart the device itself... or just restart the service with
+
+>firewall-cmd --reload
+
+With this done, you should now be able to navigate to wordpress via the address:
+
+>http://(IP):8080
+
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 

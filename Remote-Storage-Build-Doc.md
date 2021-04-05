@@ -38,5 +38,8 @@ Similar to the Firewall, not much is needed to be done here. Just ensure that Wo
 
 Initial Setup - CentOS7
 
+This will be the most in depth part, ensure that you follow this carefully and run tests when needed.
+
+Step 1 - 
 
 

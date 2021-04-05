@@ -49,8 +49,13 @@ Step 2 - Docker
 To download docker
 
 
+Step 3 - Wordpress
 
 
-Finally, to finish off the last of the necessary config we downloaded a plugin for our WordPress. Head to the 'Plugins' tab on the side bar and select 'Add New' to access the catalog. In the search bar on the upper righthand side, punch in "Wordpress Download Manager" by user 'Tammersoft'. Download and activate that plugin to enable it. From there, give the 
+Step 4 - Finishing Touches
+
+Finally, to finish off the last of the necessary config we downloaded a plugin for our WordPress. Head to the 'Plugins' tab on the side bar and select 'Add New' to access the catalog. In the search bar on the upper righthand side, punch in "Wordpress Download Manager" by user 'Tammersoft'. Download and activate that plugin to enable it. From there, give the page a look over just to get a feel for it. Afterwards, open up a new page and get right into it. On the blank page, at the very minimum you'll want to access the 'additions' tab via the blue box with a white checkmark often found on the upper left-hand side of the screen. Scroll down and find the 'Shortcode' option in the 'Widgets' tab. Drag it onto the page, and input the following code to get a basic but effective file management frontend. 
 
 >[shared_file file_upload=1]
+
+After that's in the Shortcode widget, update the page and then navigate to it to test it. If you see a form submittal page that asks you to give it a file, a title, and a description, then congratulations, it's properly set up! When you submit code it will be found below the entry tab, and help keep track of what's there and when. In the event that the download tab ISN'T showing up, check over the options for the 'Wordpress Download Manager' plugin and ensure that the proper box is checked off. Once this is all set and done, you'll have a Remote Network Storage Service available on your private network.

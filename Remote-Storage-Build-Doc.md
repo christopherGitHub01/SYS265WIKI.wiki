@@ -20,7 +20,21 @@ Doesn't need much else beyond that.
 
 Initial Setup - Workstation
 
+Windows Set up, Access the Status panel for the Ethernet, click properties, navigate to IPv4 Properties, manually config IP and DNS to point directly towards devices. 
 
+Example
+
+IP Address: 10.0.5.10
+
+Subnet Mask: 255.255.255.0
+
+Default Gateway: 10.0.5.2
+
+Preferred DNS: 10.0.5.2
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Initial Setup - CentOS7
+
+
 

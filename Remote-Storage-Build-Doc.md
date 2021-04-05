@@ -1,4 +1,5 @@
 FoolProof Remote File Storage Solution Build Doc
+
 Group 1: Christopher Wargo, Michael Pinelli
 
 Initial Setup - Firewall

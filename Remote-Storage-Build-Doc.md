@@ -32,6 +32,8 @@ Default Gateway: 10.0.5.2
 
 Preferred DNS: 10.0.5.2
 
+Similar to the Firewall, not much is needed to be done here. Just ensure that Workstation can communicate with CentOS7 and Firewall.
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Initial Setup - CentOS7

@@ -63,7 +63,7 @@ Once you have docker up, create a new Director to work in via command:
 >mkdir (name)
 
 once your inside, open up a text editor and create a file named 'docker-compose.yml'. For the sake of the example, I will be posting what we used but feel free to make modifications once you feel confident.
-
+(start of script)
 
 version: "3.9"
     
@@ -118,6 +118,7 @@ volumes:
 
   db_data: {}
 
+(end of script)
 
 Ensure that you include the spaces properly so that Docker can properly parse it. Once you save it, run in the directory that has the new file stored
 

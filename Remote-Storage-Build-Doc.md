@@ -52,7 +52,19 @@ To download docker, first update CentOS7 to the latest version via:
 
 >sudo yum update
 
-Afterwards,   
+Afterwards, download docker via:
+
+sudo yum install docker-ce
+
+This will give you the bare minimum needed to get docker running, but you'll need a bit more. As always, if your environment requires you to use special rules refer to tutorials online to show any particular node more in depth. With Docker done, you now only need the last part... Docker Compose. Without this, it will be exceptionally hard to get Wordpress running. To do so, use the following command:
+
+>sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+>sudo chmod +x /usr/local/bin/docker-compose
+
+With these two commands properly commited, Docker Compose will be anbaled and will let you move onto the next step! In the event these don't work, go over this again, and if it still doesn't refer to the links below as a quick 'troubleshoot guide'
+
+Base Docker Installation: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-20-04
+Docker Compose Installation: https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-compose-on-ubuntu-20-04
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 

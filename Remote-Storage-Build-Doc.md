@@ -40,6 +40,8 @@ Initial Setup - CentOS7
 
 This will be the most in depth part, ensure that you follow this carefully and run tests when needed.
 
-Step 1 - 
+Step 1 - Config connectivity
+
+To actually be able to communicate with other devices, ensure that CentOS is properly configured via Wifi. Use the command '**nmtui**' in the command line as a root or sudo user to make the changes. Ensure the IP of the device is on the same network as the other two devices, and the Gateway/DNS is pointed towards the internal firewall address. After that, save the changes, and give the Firewall a ping. If successful, proceed. If not, review previous sections and ensure WiFi Configuration is done correctly. 
 
 

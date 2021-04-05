@@ -44,4 +44,13 @@ Step 1 - Config connectivity
 
 To actually be able to communicate with other devices, ensure that CentOS is properly configured via Wifi. Use the command '**nmtui**' in the command line as a root or sudo user to make the changes. Ensure the IP of the device is on the same network as the other two devices, and the Gateway/DNS is pointed towards the internal firewall address. After that, save the changes, and give the Firewall a ping. If successful, proceed. If not, review previous sections and ensure WiFi Configuration is done correctly. 
 
+Step 2 - Docker
 
+To download docker
+
+
+
+
+Finally, to finish off the last of the necessary config we downloaded a plugin for our WordPress. Head to the 'Plugins' tab on the side bar and select 'Add New' to access the catalog. In the search bar on the upper righthand side, punch in "Wordpress Download Manager" by user 'Tammersoft'. Download and activate that plugin to enable it. From there, give the 
+
+>[shared_file file_upload=1]

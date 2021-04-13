@@ -1,6 +1,19 @@
 ## Final Project Milestone 1 Build Doc
 ## By Michael and Christopher
 
+##FW
+
+1. Access IP Config (option 2)
+2.Config WAN via
+2.a.Don't enable DHCP, your using a Static IP
+2.b.Input proper IP for EXTERNAL Wifi, and then include the subnet mask (Use the numeral notation, for example /24)
+3.c.Disallow Upstream Gateway, Disable IPv6, and do NOT revert to HTTP
+4.a.
+4.b.
+4.c.
+
+
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## W1 and W2

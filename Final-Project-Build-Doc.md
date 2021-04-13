@@ -28,6 +28,11 @@
 
 ## MGMT
 
+### Adding a Domain user
+1. On Server Manager --> Active Directory Users and Computers --> Drop down local domain --> Right click Users --> New --> User --> Enter all the information --> Next --> Enter your password and select password never expires --> Next --> Finish
+2. Select Users --> Find the newly created user --> Right click --> Add to a group -->  Enter in the text box "Domain Admins" for administrator role or "Domain Users" for a normal user group --> Press "Check Names" --> Press "OK"
+3. You have successfully added a domain user
+
 ### Setting Up Redundant ADDS and DNS
 1. On Server Manager --> Manage --> Add Roles and Features --> Next --> Role-based or feature-based Installation, Press Next
 2. Select DC2, Press Next

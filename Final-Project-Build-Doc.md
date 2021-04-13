@@ -1,7 +1,7 @@
 ## Final Project Milestone 1 Build Doc
 ## By Michael and Christopher
 
-##FW
+## FW
 
 1. Access IP Config (option 2)
 2.Config WAN via

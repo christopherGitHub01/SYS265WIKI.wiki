@@ -20,6 +20,29 @@
 4. Enter the new computer name under " Computer Name:"
 5. Under "Member of" Select "Domain"
 6. Enter the domain name (We used final.local) Then press "OK"
-7. A new window will pop up and enter a domain administrators cradentials
+7. A new window will pop up and enter a domain administrators credentials
 8. Once complete a prompt will show up confirming that you have joined the domain
 9. Restart to apply the computers new name
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## MGMT
+
+### Setting Up Redundant ADDS and DNS
+1. On Server Manager --> Manage --> Add Roles and Features --> Next --> Role-based or feature-based Installation, Press Next
+2. Select DC2, Press Next
+3. For Server Roles select "Active Directory Domain Services" and "DNS Server" (If a new window pops up, Select Add Features) Press Next
+4. Press Next 2 times
+5. Press Install
+6. A new window will pop up --> Select "Add a domain controller to an existing domain", Under domain enter your domain name (Ours is final.local), then click Change and enter a domain administrator credentials, Then Press Install
+7. On the next page, make sure " Domain Name System (DNS) server" and "Global Catalog (GC)" are selected, Site name "Default-First-Site-Name", Enter in a password and confirm it by typing it again below, Then Press Next 2 times
+8. On the Additional Options tab, Select Replicate from: Your first DC server (Ours is DC1), Then Press Next
+9. Press Next
+10. Press Next
+11. Press Install
+12. Restart if not restarted automatically
+13. On Server Manager --> Active Directory Users and Computers --> Drop down the your local domains tab --> Click on "Domain Controllers" and make sure they are both shown
+14. On Server Manager --> Active Directory Sites and Services --> Sites --> Default-Site-First-Name --> Servers --> Expand both domain controllers
+15. Under DC2 --> Right click settings --> All Tasks --> Check Replication Topology --> You should get a pop up stating to refresh the containers
+16. Click on the settings under DC2 --> Right click <automatically generated> --> Replicate Now --> A new pop up should come up showing it successfully replicated
+17. Congrats you are finished

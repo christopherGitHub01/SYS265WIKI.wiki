@@ -1,11 +1,11 @@
-Final Project Milestone 1 Build Doc
-By Michael and Christopher
+## Final Project Milestone 1 Build Doc
+## By Michael and Christopher
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-W1 and W2
+## W1 and W2
 
-# Setting Up Lan Connection
+### Setting Up Lan Connection
 1. Go to Settings --> Network & Internet --> Status
 2. Click on Change Adapter Options --> Ethernet --> Properties --> Internet Protocol Version 4 (TCP/IPv4)
 3. Select "Use the following IP Address"
@@ -13,7 +13,7 @@ W1 and W2
 5. Input Preferred DNS server (We used 10.0.5.5)
 6. Input Alternate DNS server (We used 10.0.5.6)
 
-# Join The Domain and Rename
+### Join The Domain and Rename
 1. Press Windows Key + R
 2. Enter sysdm.cpl
 3. Select "Change" next to "To rename this computer, click Change."

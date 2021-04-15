@@ -95,3 +95,16 @@ Upon completion of this another restart may take place. This will automatically 
 3. Navigate to connection settings, set IPv4 to manual, assign IP with the netmask, the Gateway(Firewall), and the DNS(DC1 + DC2). 
 4. Finally, add the domain in the domain search.
 5. Navigate over to hostname, rename to fit naming conventions of network. 
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+##MGMT2 Config
+
+1. log in and jump to sudo
+2. navigate to netplan, this device doesn't have any of the software that MGMT1 has and as such needs a lot more manual configuration. It's also because it's not even a windows object. (the Netplan file we are after is located in /etc/netplan/)
+3. Use the command 'ls -a' to find what file exists for netplan configuration. use a text editor and insure the following details are found under the proper port.
+
+> Disable DHCP for the time being (Set to false)
+> Add under the name of the port 'addresses:' and include the ip under it
+> Add the IP addresses of any DNS Servers similar to how the port was added. 

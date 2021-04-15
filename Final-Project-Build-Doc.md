@@ -85,3 +85,13 @@ Upon completion of this another restart may take place. This will automatically 
 15. Under DC2 --> Right click settings --> All Tasks --> Check Replication Topology --> You should get a pop up stating to refresh the containers
 16. Click on the settings under DC2 --> Right click <automatically generated> --> Replicate Now --> A new pop up should come up showing it successfully replicated
 17. Congrats you are finished
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+##Util
+
+1. Start with logging in, then immediately advance to a sudo user. 
+2. Initiate nmtui
+3. Navigate to connection settings, set IPv4 to manual, assign IP with the netmask, the Gateway(Firewall), and the DNS(DC1 + DC2). 
+4. Finally, add the domain in the domain search.
+5. Navigate over to hostname, rename to fit naming conventions of network. 

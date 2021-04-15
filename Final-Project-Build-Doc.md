@@ -114,4 +114,4 @@ Upon completion of this another restart may take place. This will automatically 
 > add renderer via 'Renderer: networkd'
 
 Example:
-![](https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=sharing)
+https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=sharing

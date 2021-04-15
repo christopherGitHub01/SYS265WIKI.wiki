@@ -106,5 +106,12 @@ Upon completion of this another restart may take place. This will automatically 
 3. Use the command 'ls -a' to find what file exists for netplan configuration. use a text editor and insure the following details are found under the proper port.
 
 > Disable DHCP for the time being (Set to false)
+
 > Add under the name of the port 'addresses:' and include the ip under it
+
 > Add the IP addresses of any DNS Servers similar to how the port was added. 
+
+> add renderer via 'Renderer: networkd'
+
+Example:
+![](https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=sharing)

@@ -16,7 +16,7 @@
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
-##DC
+## DC
 
 1. Login and change password of admin user, record password as needed.
 2. Start up 'sconfig' by punching in the name into the command line
@@ -88,7 +88,7 @@ Upon completion of this another restart may take place. This will automatically 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-##Util
+## Util
 
 1. Start with logging in, then immediately advance to a sudo user. 
 2. Initiate nmtui
@@ -99,7 +99,7 @@ Upon completion of this another restart may take place. This will automatically 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-##MGMT2 Config
+## MGMT2
 
 1. log in and jump to sudo
 2. navigate to netplan, this device doesn't have any of the software that MGMT1 has and as such needs a lot more manual configuration. It's also because it's not even a windows object. (the Netplan file we are after is located in /etc/netplan/)

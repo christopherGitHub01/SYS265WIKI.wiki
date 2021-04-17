@@ -115,3 +115,11 @@ Upon completion of this another restart may take place. This will automatically 
 
 Example:
 https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=sharing
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+##DHCP Linux Redundancy
+
+Stored in /etc/dhcp/dhcpd.conf
+
+
+https://www.youtube.com/watch?v=fyG9t01_3Oc

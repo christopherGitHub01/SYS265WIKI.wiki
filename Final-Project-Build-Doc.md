@@ -121,5 +121,5 @@ https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=shari
 
 Stored in /etc/dhcp/dhcpd.conf
 
-
+https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux
 https://www.youtube.com/watch?v=fyG9t01_3Oc

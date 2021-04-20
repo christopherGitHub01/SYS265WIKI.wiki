@@ -1,4 +1,4 @@
-## Final Project Milestone 1 Build Doc
+## Final Project Build Doc
 ## By Michael and Christopher
 
 ## FW
@@ -37,7 +37,7 @@ Upon completion of this another restart may take place. This will automatically 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## W1 and W2
+## W1 & W2
 
 ### Setting Up Lan Connection
 1. Go to Settings --> Network & Internet --> Status
@@ -117,9 +117,24 @@ Example:
 https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=sharing
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
-##DHCP Linux Redundancy
+## DHCP Linux Redundancy
 
 Stored in /etc/dhcp/dhcpd.conf
 
 https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux
 https://www.youtube.com/watch?v=fyG9t01_3Oc
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+## DHCP1 & DHCP2
+
+### Creating new users
+1. In root account
+> useradd deployer (This is what we named our accounts for ansible)
+> passwd (Choose your password)
+> usermod -aG wheel deployer (Adds deployer to sudo user/wheel group)
+
+### Networking
+1. In root account (For simplicity)
+> nmtui
+Select "Edit a connection"
+Select your network adapter

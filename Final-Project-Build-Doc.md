@@ -144,9 +144,17 @@ Enter a passphrase and do not forget it
 
 ### Creating new users
 1. In root account
-> useradd deployer (This is what we named our accounts for ansible)
-> passwd (Choose your password/Make sure they are the same for ansibles sake)
-> usermod -aG wheel deployer (Adds deployer to sudo user/wheel group)
+> useradd deployer 
+
+(This is what we named our accounts for ansible)
+
+> passwd 
+
+(Choose your password/Make sure they are the same for ansibles sake)
+
+> usermod -aG wheel deployer 
+
+(Adds deployer to sudo user/wheel group)
 
 ### Networking
 1. In root account (For simplicity)
@@ -169,6 +177,7 @@ Enter a passphrase and do not forget it
 1. Create a file named ansible in /etc/sudoers.d/
 2. Inside put the following:
 > deployer             ALL=(ALL)             NOPASSWD: ALL
+
 (This allows deployer to elevate without a password)
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------

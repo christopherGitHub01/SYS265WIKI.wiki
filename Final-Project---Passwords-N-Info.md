@@ -31,6 +31,6 @@ User: champuser
 
 Pass: Ch@mpl@1n!21
 
-User: deployer
+User: deployer2
 
-Pass: Common4
+Pass: Common5

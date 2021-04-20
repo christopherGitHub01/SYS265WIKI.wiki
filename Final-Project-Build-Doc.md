@@ -138,6 +138,18 @@ Enter a passphrase and do not forget it
 > eval $(ssh-agent)
 > ssh-add -t 14400
 
+### Adding Hosts
+1. Go to /etc/ansible/
+> cd /etc/ansible
+
+> sudo nano hosts
+2. Add your machine names (if you have dns setup) or IPs
+3. It should look something like this:
+```
+10.0.5.30
+10.0.5.31
+```
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## DHCP1 & DHCP2

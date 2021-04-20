@@ -128,19 +128,32 @@ https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=shari
 > ansible --version
 3. Creating the keypair
 > ssh-keygen -t rsa -b 4096 -C "your_email@domain.com"
-Press enter to save the file to the default location
+4. Press enter to save the file to the default location
 Enter a passphrase and do not forget it
-4. Copy it to DHCP 1 & 2 with ssh-copy-id
+5. Copy it to DHCP 1 & 2 with ssh-copy-id
 > ssh-copy-id deployer@server_ip_address
-Enter the deployers password
-5. Setting a time on the key for use (This will allow the key to be used for a set amount of time and will have to be renewed with the following commands after the time is up)
+(Enter the deployers password)
+6. Setting a time on the key for use (This will allow the key to be used for a set amount of time and will have to be renewed with the following commands after the time is up)
 > eval $(ssh-agent)
 > ssh-add -t 14400
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 ## DHCP Linux Redundancy
+1. In /etc/dhcp/dhcpd.conf enter the following configuations:
+For DHCP1
+`#
+# DHCP Server Configuation File
+# see /usr/share/doc/dhcp*/dhcpd.conf.example
+# see dhcpd.conf(5) man page
+#
+subnet 10.0.5.0 netmask 255.255.255.0 {
+        option routers 10.0.5.2;
+        option subnet-mask 255.255.255.0;
+        option domain-name "final.local";
+        option domain-name-servers 10.0.5.6;
+        range 10.0.5.110 10.0.5.149;
+}`
 
-Stored in /etc/dhcp/dhcpd.conf
 
 https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux
 https://www.youtube.com/watch?v=fyG9t01_3Oc

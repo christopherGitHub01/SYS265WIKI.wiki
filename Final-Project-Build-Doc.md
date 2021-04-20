@@ -139,6 +139,8 @@ Enter a passphrase and do not forget it
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 ## DHCP Linux Redundancy
+1. Install dhcp server:
+> yum install dhcp
 1. In /etc/dhcp/dhcpd.conf enter the following configuations:
 2. For DHCP1:
 ```
@@ -170,7 +172,8 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
         range 10.0.5.110 10.0.5.149;
 }
 ```
-
+4. Restart DHCP server on both systems:
+> systemctl restart dhcp
 https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux
 https://www.youtube.com/watch?v=fyG9t01_3Oc
 

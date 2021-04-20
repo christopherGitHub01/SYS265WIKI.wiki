@@ -16,6 +16,7 @@
 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ## DC
 
 1. Login and change password of admin user, record password as needed.
@@ -138,6 +139,40 @@ Enter a passphrase and do not forget it
 > ssh-add -t 14400
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## DHCP1 & DHCP2
+
+### Creating new users
+1. In root account
+> useradd deployer (This is what we named our accounts for ansible)
+> passwd (Choose your password/Make sure they are the same for ansibles sake)
+> usermod -aG wheel deployer (Adds deployer to sudo user/wheel group)
+
+### Networking
+1. In root account (For simplicity)
+> nmtui
+Select "Edit a connection"
+Select your network adapter
+For IPv4 Configuration choose Manual
+Set your IPs (We used 10.0.5.30-31/24)
+Gateway (10.0.5.2)
+DNS Server (10.0.5.5)
+Domain (final.local)
+Select "OK"
+Select "Back"
+Select "Activate a connection"
+Deactivate then re-activate your network adapter
+Select "Back"
+Select "OK"
+
+### Setting Up Ansible
+1. Create a file named ansible in /etc/sudoers.d/
+2. Inside put the following:
+> deployer             ALL=(ALL)             NOPASSWD: ALL
+(This allows deployer to elevate without a password)
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ## DHCP Linux Redundancy
 1. Install dhcp server:
 > yum install dhcp
@@ -178,33 +213,3 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 6. https://www.youtube.com/watch?v=fyG9t01_3Oc
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
-## DHCP1 & DHCP2
-
-### Creating new users
-1. In root account
-> useradd deployer (This is what we named our accounts for ansible)
-> passwd (Choose your password/Make sure they are the same for ansibles sake)
-> usermod -aG wheel deployer (Adds deployer to sudo user/wheel group)
-
-### Networking
-1. In root account (For simplicity)
-> nmtui
-Select "Edit a connection"
-Select your network adapter
-For IPv4 Configuration choose Manual
-Set your IPs (We used 10.0.5.30-31/24)
-Gateway (10.0.5.2)
-DNS Server (10.0.5.5)
-Domain (final.local)
-Select "OK"
-Select "Back"
-Select "Activate a connection"
-Deactivate then re-activate your network adapter
-Select "Back"
-Select "OK"
-
-### Setting Up Ansible
-1. Create a file named ansible in /etc/sudoers.d/
-2. Inside put the following:
-> deployer             ALL=(ALL)             NOPASSWD: ALL
-(This allows deployer to elevate without a password)

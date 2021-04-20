@@ -142,17 +142,17 @@ Enter a passphrase and do not forget it
 1. In /etc/dhcp/dhcpd.conf enter the following configuations:
 For DHCP1
 > #
-# DHCP Server Configuation File
-# see /usr/share/doc/dhcp*/dhcpd.conf.example
-# see dhcpd.conf(5) man page
-#
-subnet 10.0.5.0 netmask 255.255.255.0 {
-        option routers 10.0.5.2;
-        option subnet-mask 255.255.255.0;
-        option domain-name "final.local";
-        option domain-name-servers 10.0.5.6;
-        range 10.0.5.110 10.0.5.149;
-}`
+> # DHCP Server Configuation File
+> # see /usr/share/doc/dhcp*/dhcpd.conf.example
+> # see dhcpd.conf(5) man page
+> #
+> subnet 10.0.5.0 netmask 255.255.255.0 {
+>         option routers 10.0.5.2;
+>         option subnet-mask 255.255.255.0;
+>         option domain-name "final.local";
+>         option domain-name-servers 10.0.5.6;
+>         range 10.0.5.110 10.0.5.149;
+> }
 
 
 https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux

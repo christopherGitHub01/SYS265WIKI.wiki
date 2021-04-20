@@ -174,8 +174,8 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 ```
 4. Restart DHCP server on both systems:
 > systemctl restart dhcp
-https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux
-https://www.youtube.com/watch?v=fyG9t01_3Oc
+5. https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux
+6. https://www.youtube.com/watch?v=fyG9t01_3Oc
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 ## DHCP1 & DHCP2

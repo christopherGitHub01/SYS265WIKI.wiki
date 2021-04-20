@@ -141,7 +141,7 @@ Enter a passphrase and do not forget it
 ## DHCP Linux Redundancy
 1. In /etc/dhcp/dhcpd.conf enter the following configuations:
 For DHCP1
-`#
+> #
 # DHCP Server Configuation File
 # see /usr/share/doc/dhcp*/dhcpd.conf.example
 # see dhcpd.conf(5) man page

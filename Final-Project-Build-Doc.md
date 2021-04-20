@@ -151,19 +151,19 @@ Enter a passphrase and do not forget it
 ### Networking
 1. In root account (For simplicity)
 > nmtui
-Select "Edit a connection"
-Select your network adapter
-For IPv4 Configuration choose Manual
-Set your IPs (We used 10.0.5.30-31/24)
-Gateway (10.0.5.2)
-DNS Server (10.0.5.5)
-Domain (final.local)
-Select "OK"
-Select "Back"
-Select "Activate a connection"
-Deactivate then re-activate your network adapter
-Select "Back"
-Select "OK"
+1. Select "Edit a connection"
+1. Select your network adapter
+1. For IPv4 Configuration choose Manual
+1. Set your IPs (We used 10.0.5.30-31/24)
+1. Gateway (10.0.5.2)
+1. DNS Server (10.0.5.5)
+1. Domain (final.local)
+1. Select "OK"
+1. Select "Back"
+1. Select "Activate a connection"
+1. Deactivate then re-activate your network adapter
+1. Select "Back"
+1. Select "OK"
 
 ### Setting Up Ansible
 1. Create a file named ansible in /etc/sudoers.d/

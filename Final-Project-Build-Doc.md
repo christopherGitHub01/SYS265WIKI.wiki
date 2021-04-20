@@ -175,4 +175,4 @@ Select "OK"
 1. Create a file named ansible in /etc/sudoers.d/
 2. Inside put the following:
 > deployer             ALL=(ALL)             NOPASSWD: ALL
-This allows deployer to elevate without a password
+(This allows deployer to elevate without a password)

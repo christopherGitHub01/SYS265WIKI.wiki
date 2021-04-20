@@ -116,6 +116,27 @@ Upon completion of this another restart may take place. This will automatically 
 Example:
 https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=sharing
 
+### Creating deployer
+1. As root
+> adduser deployer
+> usermod -aG sudo deployer
+
+### Installing & Setting Up Ansible
+1. Install asnible with the following command:
+> apt install ansible sshpass python3-paramiko
+2. Make sure it is installed:
+> ansible --version
+3. Creating the keypair
+> ssh-keygen -t rsa -b 4096 -C "your_email@domain.com"
+Press enter to save the file to the default location
+Enter a passphrase and do not forget it
+4. Copy it to DHCP 1 & 2 with ssh-copy-id
+> ssh-copy-id deployer@server_ip_address
+Enter the deployers password
+5. Setting a time on the key for use (This will allow the key to be used for a set amount of time and will have to be renewed with the following commands after the time is up)
+> eval $(ssh-agent)
+> ssh-add -t 14400
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 ## DHCP Linux Redundancy
 
@@ -130,7 +151,7 @@ https://www.youtube.com/watch?v=fyG9t01_3Oc
 ### Creating new users
 1. In root account
 > useradd deployer (This is what we named our accounts for ansible)
-> passwd (Choose your password)
+> passwd (Choose your password/Make sure they are the same for ansibles sake)
 > usermod -aG wheel deployer (Adds deployer to sudo user/wheel group)
 
 ### Networking
@@ -138,3 +159,20 @@ https://www.youtube.com/watch?v=fyG9t01_3Oc
 > nmtui
 Select "Edit a connection"
 Select your network adapter
+For IPv4 Configuration choose Manual
+Set your IPs (We used 10.0.5.30-31/24)
+Gateway (10.0.5.2)
+DNS Server (10.0.5.5)
+Domain (final.local)
+Select "OK"
+Select "Back"
+Select "Activate a connection"
+Deactivate then re-activate your network adapter
+Select "Back"
+Select "OK"
+
+### Setting Up Ansible
+1. Create a file named ansible in /etc/sudoers.d/
+2. Inside put the following:
+> deployer             ALL=(ALL)             NOPASSWD: ALL
+This allows deployer to elevate without a password

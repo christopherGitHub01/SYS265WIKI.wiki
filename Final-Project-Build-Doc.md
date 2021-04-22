@@ -28,9 +28,9 @@
 6.a. Hostname is Computer Name, and is an Sconfig Option(2 by default). Might require restart before you continue 
 6.b. Start with command 'Powershell' to enable PowerShell usage on the DC devices, then apply the following commands
 
-```Install-Windows Feature AD-Domain-Services -IncludeManagementTools
+```Install-Windows Feature AD-Domain-Services -IncludeManagementTools```
 
-```InstallADDSForest -DomainName (insert domain name here)
+```InstallADDSForest -DomainName (insert domain name here)```
 
 Upon completion of this another restart may take place. This will automatically connect the first DC unit to the domain, but you still need to connect the 2nd.
 

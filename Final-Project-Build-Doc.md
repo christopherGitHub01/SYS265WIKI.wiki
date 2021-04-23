@@ -147,6 +147,7 @@ Enter a passphrase and do not forget it
 ```cd /etc/ansible```
 
 ```sudo nano hosts```
+
 2. Add your machine names (if you have dns setup) or IPs
 3. It should look something like this:
 ```

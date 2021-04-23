@@ -118,8 +118,10 @@ Example:
 https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=sharing
 
 ### Creating deployer
-1. As root
+1. As root 
+
 ```adduser deployer```
+
 ```usermod -aG sudo deployer```
 
 ### Installing & Setting Up Ansible
@@ -137,6 +139,7 @@ Enter a passphrase and do not forget it
 6. Setting a time on the key for use (This will allow the key to be used for a set amount of time and will have to be renewed with the following commands after the time is up)
 
 ```eval $(ssh-agent)```
+
 ```ssh-add -t 14400```
 
 ### Adding Hosts
@@ -157,6 +160,7 @@ Enter a passphrase and do not forget it
 
 ### Creating new users
 1. In root account
+
 ```useradd deployer```
 
 (This is what we named our accounts for ansible)

@@ -119,28 +119,30 @@ https://drive.google.com/file/d/1nltBQlNWnW2kTNr76Y3xHfkADTMaTg4e/view?usp=shari
 
 ### Creating deployer
 1. As root
-> adduser deployer
-> usermod -aG sudo deployer
+```adduser deployer```
+```usermod -aG sudo deployer```
 
 ### Installing & Setting Up Ansible
-1. Install asnible with the following command:
+1. Install asnible with the following command: 
 ```apt install ansible sshpass python3-paramiko```
-2. Make sure it is installed:
+2. Make sure it is installed: 
 ```ansible --version```
-3. Creating the keypair
+3. Creating the keypair: 
 ```ssh-keygen -t rsa -b 4096 -C "your_email@domain.com"```
 4. Press enter to save the file to the default location
 Enter a passphrase and do not forget it
-5. Copy it to DHCP 1 & 2 with ssh-copy-id
+5. Copy it to DHCP 1 & 2 with ssh-copy-id: 
 ```ssh-copy-id deployer@server_ip_address```
 (Enter the deployers password)
 6. Setting a time on the key for use (This will allow the key to be used for a set amount of time and will have to be renewed with the following commands after the time is up)
+
 ```eval $(ssh-agent)```
 ```ssh-add -t 14400```
 
 ### Adding Hosts
-1. Go to /etc/ansible/
+1. Go to /etc/ansible/:
 ```cd /etc/ansible```
+
 ```sudo nano hosts```
 2. Add your machine names (if you have dns setup) or IPs
 3. It should look something like this:
@@ -169,6 +171,7 @@ Enter a passphrase and do not forget it
 
 ### Networking
 1. In root account (For simplicity)
+
 ```nmtui```
 1. Select "Edit a connection"
 1. Select your network adapter
@@ -186,7 +189,8 @@ Enter a passphrase and do not forget it
 
 ### Setting Up Ansible
 1. Create a file named ansible in /etc/sudoers.d/
-2. Inside put the following:
+2. Inside put the following: 
+
 ```deployer             ALL=(ALL)             NOPASSWD: ALL```
 
 (This allows deployer to elevate without a password)
@@ -194,10 +198,10 @@ Enter a passphrase and do not forget it
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## DHCP Linux Redundancy
-1. Install dhcp server:
+1. Install dhcp server: 
 ```yum install dhcp```
 1. In /etc/dhcp/dhcpd.conf enter the following configuations:
-2. For DHCP1:
+2. For DHCP1: 
 ```
 #
 # DHCP Server Configuation File
@@ -227,7 +231,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
         range 10.0.5.110 10.0.5.149;
 }
 ```
-4. Restart DHCP server on both systems:
+4. Restart DHCP server on both systems: 
 ```systemctl restart dhcp```
 5. https://linuxconfig.org/what-is-dhcp-and-how-to-configure-dhcp-server-in-linux
 6. https://www.youtube.com/watch?v=fyG9t01_3Oc

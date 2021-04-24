@@ -243,16 +243,24 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-##GPO
+## GPO
 
 1. Install the Group Policy Management Tools to MGMT01
 2. Navigate to 'Tools' in the Server Management GUI, and select 'Group Policy Management'
 
-#Enable Remote Desktop
+# Enable Remote Desktop
+
+1. Inside the Group Policy Management GUI, navigate down the forest of the domain and find the 'Default Domain Policy'. Right click and select Edit
+2. Find Computer Configuration >> Policy >> Administrative Templates >> Windows Component >> Remote Desktop Services >> Remote Desktop Host >> Connections.
+3. Locate and Enable 'Allow Users to connect remotely by using Remote Desktop Services'
 
 
+# Force Wallpaper
 
-#Force Wallpaper
+1. Inside the Group Policy Management GUI, navigate down the forest of the domain and find the 'Default Domain Policy'. Right click and select Edit
+2. Find User Configuration >> Administrative Templates >> Desktop
+3. Locate and edit 'Desktop Wallpaper' to suit the necessary Wallpaper for the network.  
 
-#User Movement Group Policy
+
+# User Movement Group Policy
 

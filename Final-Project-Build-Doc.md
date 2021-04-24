@@ -242,3 +242,17 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 6. https://www.youtube.com/watch?v=fyG9t01_3Oc
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+##GPO
+
+1. Install the Group Policy Management Tools to MGMT01
+2. Navigate to 'Tools' in the Server Management GUI, and select 'Group Policy Management'
+
+#Enable Remote Desktop
+
+
+
+#Force Wallpaper
+
+#User Movement Group Policy
+

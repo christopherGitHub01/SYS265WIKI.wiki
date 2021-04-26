@@ -248,11 +248,16 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 1. Install the Group Policy Management Tools to MGMT01
 2. Navigate to 'Tools' in the Server Management GUI, and select 'Group Policy Management'
 
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
 # Enable Remote Desktop
 
 1. Inside the Group Policy Management GUI, navigate down the forest of the domain and find the 'Default Domain Policy'. Right click and select Edit
 2. Find Computer Configuration >> Policy >> Administrative Templates >> Windows Component >> Remote Desktop Services >> Remote Desktop Host >> Connections.
 3. Locate and Enable 'Allow Users to connect remotely by using Remote Desktop Services'
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
 # Force Wallpaper
@@ -261,6 +266,43 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 2. Find User Configuration >> Administrative Templates >> Desktop
 3. Locate and edit 'Desktop Wallpaper' to suit the necessary Wallpaper for the network.  
 
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
 
 # User Movement Group Policy
 
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Installation of Redmine using docker
+
+ 1. Make a new directory for redmine Ex: $mkdir /redmine
+ 2. Enter said directory Ex: $cd /redmine
+ 3. Create a new file called docker-compose.yml
+ 4. Edit docker-compose.yml Ex: $sudo nano(or your preferred text editor) docker-compose.yml
+ 5. Configure the docker-compose.yml file (Shown Below)
+```
+version: '3.1'
+
+services:
+
+  redmine:
+    image: redmine
+    restart: always
+    ports:
+      - 8080:3000
+    environment:
+      REDMINE_DB_MYSQL: db
+      REDMINE_DB_PASSWORD: yourpassword
+      REDMINE_SECRET_KEY_BASE: secretkey
+
+  db:
+    image: mysql:5.7
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: yourpassword
+      MYSQL_DATABASE: redmine
+```
+ 6. Start redmine Ex: $docker-compose up -d
+ 7. Check to make sure the port and website is up Ex: $docker ps
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------

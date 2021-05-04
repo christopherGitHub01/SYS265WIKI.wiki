@@ -1,6 +1,11 @@
 ## Final Project Build Doc
 ## By Michael and Christopher
 
+# Table of Contents
+## FW
+## DC
+## W1 & W2 
+
 ## FW
 
 1. Access IP Config (option 2)
@@ -86,6 +91,16 @@ Upon completion of this another restart may take place. This will automatically 
 15. Under DC2 --> Right click settings --> All Tasks --> Check Replication Topology --> You should get a pop up stating to refresh the containers
 16. Click on the settings under DC2 --> Right click <automatically generated> --> Replicate Now --> A new pop up should come up showing it successfully replicated
 17. Congrats you are finished
+
+### Enabling OpenSSH for Ansible
+1. Check to make sure that OpenSSH is running:
+2. Go to your search bar and search for services.msc and press enter
+3. Next find OpenSSH SSH Server and Make sure it is running, if not start it
+4. Open a powershell window and enter the following command to make powershell your default shell:
+
+```Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true```
+
+```New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force```
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -199,7 +214,7 @@ ansible_password=Common2
 
 ```sudo ansible-playbook -i inventory.txt roles/yum.yml```
 
-###Ubuntu Install Packages
+### Ubuntu Install Packages
 1. Go to ansible/roles:
 
 ```cd ansible/roles```

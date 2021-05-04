@@ -1,11 +1,6 @@
 ## Final Project Build Doc
 ## By Michael and Christopher
 
-# Table of Contents
-## FW
-## DC
-## W1 & W2 
-
 ## FW
 
 1. Access IP Config (option 2)

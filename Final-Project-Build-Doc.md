@@ -176,6 +176,7 @@ ansible_password=Common2
 ```sudo nano yum.yml```
 
 3. Input the following for your playbook:
+
 ```
 ---
 - name: CentOS Playbook
@@ -198,6 +199,111 @@ ansible_password=Common2
 
 ```sudo ansible-playbook -i inventory.txt roles/yum.yml```
 
+###Ubuntu Install Packages
+1. Go to ansible/roles:
+
+```cd ansible/roles```
+
+2. Create a new file called apt.yml:
+
+```sudo nano apt.yml```
+
+3. Input the following for your playbook:
+
+```
+---
+- name: Ubuntu Playbook
+  hosts: ubuntu
+  become: true
+  vars:
+   packages:
+   - (package you wish to install)
+   - (package you wish to install)
+  tasks:
+   - name: Install Packages
+     apt:
+       pkg: "{{ packages }}"
+       state: latest
+       update_cache: true
+```
+4. To run this playbook make sure you are in the ansible directory:
+
+```cd ansible```
+
+```sudo ansible-playbook -i inventory.txt roles/apt.yml```
+
+### Creating a Local User
+
+1. Go to ansible/roles:
+
+```cd ansible/roles```
+
+2. Create a new file called newuser_ubuntu.yml:
+
+```sudo nano newuser_ubuntu.yml```
+
+3. Input the following for your playbook:
+
+```
+---
+- name: Ubuntu User Add Playbook
+  hosts: ubuntu
+  remote_user: deployer2
+  become: true
+  become_method: sudo
+  gather_facts: false
+  connection: ssh
+  tasks:
+   - name: Add User
+     user:
+       name: (Name of user)
+       comment: "Privileged User"
+       uid: 2001
+       group: sudo
+       append: true
+       shell: /bin/bash
+       generate_ssh_key: true
+       ssh_key_bits: 2048
+       ssh_key_file: .ssh/id_rsa
+```
+4. To run this playbook make sure you are in the ansible directory:
+
+```cd ansible```
+
+```sudo ansible-playbook -i inventory.txt roles/newuser_ubuntu.yml```
+
+### Creating a New Windows Domain User
+
+1. Go to ansible/roles:
+
+```cd ansible/roles```
+
+2. Create a new file called newuser_domain.yml:
+
+```sudo nano newuser_domain.yml```
+
+3. Input the following for your playbook:
+
+```
+---
+- name: Work with Active Directory
+  hosts: windows
+  tasks:
+    - name: "Create a User"
+      win_domain_user:
+        firstname: (Name of your choice)
+        surname: (Name of your choice)
+        name: (Name of your choice)
+        upn: (Name of your choice)@yourdomain.local
+        state: present
+        fullname: (Name of your choice)
+        password: (Password of your choice)
+```
+4. To run this playbook make sure you are in the ansible directory:
+
+```cd ansible```
+
+```sudo ansible-playbook -i inventory.txt roles/newuser_domain.yml```
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 

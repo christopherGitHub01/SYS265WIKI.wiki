@@ -146,6 +146,7 @@ Enter a passphrase and do not forget it
 1. Create two new folders:
 ```mkdir -p ansible/roles``` 
 1. Go to /ansible:
+```cd ansible```
 ```sudo nano inventory.txt```
 2. Add the following(i will use our IPs, replace with your own):
 ```
@@ -165,7 +166,7 @@ ansible_password=Common2
 ```
 
 ### Making Ansible Playbooks
-####CentOS Install Packages
+### CentOS Install Packages
 1. Go to ansible/roles:
 ```cd ansible/roles```
 2. Create a new file called yum.yml:
@@ -187,8 +188,10 @@ ansible_password=Common2
        state: latest
        update_cache: true
 ```
+4. To run this playbook make sure you are in the ansible directory:
+```cd ansible```
 
-
+```sudo ansible-playbook -i inventory.txt roles/yum.yml```
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## DHCP1 & DHCP2

@@ -168,9 +168,13 @@ ansible_password=Common2
 ### Making Ansible Playbooks
 ### CentOS Install Packages
 1. Go to ansible/roles:
+
 ```cd ansible/roles```
+
 2. Create a new file called yum.yml:
+
 ```sudo nano yum.yml```
+
 3. Input the following for your playbook:
 ```
 ---
@@ -189,9 +193,12 @@ ansible_password=Common2
        update_cache: true
 ```
 4. To run this playbook make sure you are in the ansible directory:
+
 ```cd ansible```
 
 ```sudo ansible-playbook -i inventory.txt roles/yum.yml```
+
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## DHCP1 & DHCP2
@@ -288,7 +295,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-# Enable Remote Desktop
+## Enable Remote Desktop
 
 1. Inside the Group Policy Management GUI, navigate down the forest of the domain and find the 'Default Domain Policy'. Right click and select Edit
 2. Find Computer Configuration >> Policy >> Administrative Templates >> Windows Component >> Remote Desktop Services >> Remote Desktop Host >> Connections.
@@ -297,7 +304,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-# Force Wallpaper
+## Force Wallpaper
 
 1. Inside the Group Policy Management GUI, navigate down the forest of the domain and find the 'Default Domain Policy'. Right click and select Edit
 2. Find User Configuration >> Administrative Templates >> Desktop
@@ -306,11 +313,11 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-# User Movement Group Policy
+## User Movement Group Policy
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-# Installation of Redmine using docker
+## Installation of Redmine using docker
 
  1. Make a new directory for redmine Ex: $mkdir /redmine
  2. Enter said directory Ex: $cd /redmine

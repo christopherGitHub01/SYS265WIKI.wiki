@@ -143,17 +143,51 @@ Enter a passphrase and do not forget it
 ```ssh-add -t 14400```
 
 ### Adding Hosts
-1. Go to /etc/ansible/:
-```cd /etc/ansible```
-
-```sudo nano hosts```
-
-2. Add your machine names (if you have dns setup) or IPs
-3. It should look something like this:
+1. Create two new folders:
+```mkdir -p ansible/roles``` 
+1. Go to /ansible:
+```sudo nano inventory.txt```
+2. Add the following(i will use our IPs, replace with your own):
 ```
-10.0.5.30
-10.0.5.31
+[centos]
+10.0.5.30 ansible_ssh_user=deployer2
+10.0.5.31 ansible_ssh_user=deployer2
+[util]
+10.0.5.150 ansible_ssh_user=champuser ansible_sudo_pass=Ch@mpl@1n!21
+[ubuntu]
+127.0.0.1 ansible_connection=local
+[windows]
+10.0.5.10
+[windows:vars]
+ansible_shell_type=powershell
+ansible_user=administrator@final.local
+ansible_password=Common2
 ```
+
+### Making Ansible Playbooks
+####CentOS Install Packages
+1. Go to ansible/roles:
+```cd ansible/roles```
+2. Create a new file called yum.yml:
+```sudo nano yum.yml```
+3. Input the following for your playbook:
+```
+---
+- name: CentOS Playbook
+  hosts: centos
+  become: true
+  vars:
+   packages:
+   - (package you wish to install)
+   - (package you wish to install)
+  tasks:
+   - name: Install Packages
+     yum:
+       name: "{{ packages }}"
+       state: latest
+       update_cache: true
+```
+
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 

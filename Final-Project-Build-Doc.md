@@ -154,11 +154,17 @@ Enter a passphrase and do not forget it
 
 ### Adding Hosts
 1. Create two new folders:
+
 ```mkdir -p ansible/roles``` 
+
 1. Go to /ansible:
+
 ```cd ansible```
+
 ```sudo nano inventory.txt```
+
 2. Add the following(i will use our IPs, replace with your own):
+
 ```
 [centos]
 10.0.5.30 ansible_ssh_user=deployer2
@@ -314,6 +320,38 @@ ansible_password=Common2
 ```cd ansible```
 
 ```sudo ansible-playbook -i inventory.txt roles/newuser_domain.yml```
+
+### Simple nginx Playbook and Install
+1. Go to /ansible:
+
+```cd ansible```
+
+1. Then use the following command to install the role:
+
+```sudo ansible-galaxy install geerlingguy.nginx```
+
+1. Go to ansible/roles:
+
+```cd ansible/roles```
+
+2. Create a new file called nginx.yml:
+
+```sudo nano nginx.yml```
+
+3. Input the following for your playbook:
+
+```
+- hosts: centos
+  become: true
+  roles:
+  - geerlingguy.nginx
+```
+
+4. To run this playbook make sure you are in the ansible directory:
+
+```cd ansible```
+
+```sudo ansible-playbook -i inventory.txt roles/nginx.yml```
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 

@@ -436,36 +436,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-## Installation of Redmine using docker
+## Installation of Wordpress using docker
 
- 1. Make a new directory for redmine Ex: $mkdir /redmine
- 2. Enter said directory Ex: $cd /redmine
- 3. Create a new file called docker-compose.yml
- 4. Edit docker-compose.yml Ex: $sudo nano(or your preferred text editor) docker-compose.yml
- 5. Configure the docker-compose.yml file (Shown Below)
-```
-version: '3.1'
-
-services:
-
-  redmine:
-    image: redmine
-    restart: always
-    ports:
-      - 8080:3000
-    environment:
-      REDMINE_DB_MYSQL: db
-      REDMINE_DB_PASSWORD: yourpassword
-      REDMINE_SECRET_KEY_BASE: secretkey
-
-  db:
-    image: mysql:5.7
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: yourpassword
-      MYSQL_DATABASE: redmine
-```
- 6. Start redmine Ex: $docker-compose up -d
- 7. Check to make sure the port and website is up Ex: $docker ps
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------

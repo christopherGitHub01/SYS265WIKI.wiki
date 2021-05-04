@@ -430,6 +430,9 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 
 ## User Movement Group Policy
+1. Inside the Group Policy Management GUI, navigate down the forest of the domain and find the 'Default Domain Policy'. Right click and select Edit
+2. Find Computer Configuration >> Administrative Templates >> System >> User Profiles >> Set User Home Folder. 
+3. Properly address the options so that data automatically moves here, as well as is stored there.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 

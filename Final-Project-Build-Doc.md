@@ -424,7 +424,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 
 1. Inside the Group Policy Management GUI, navigate down the forest of the domain and find the 'Default Domain Policy'. Right click and select Edit
 2. Find User Configuration >> Administrative Templates >> Desktop
-3. Locate and edit 'Desktop Wallpaper' to suit the necessary Wallpaper for the network.  
+3. Locate and edit 'Desktop Wallpaper' to suit the necessary Wallpaper for the network, Ensure that your PNG is stored in the proper Share so it can distribute to the other networks. 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
